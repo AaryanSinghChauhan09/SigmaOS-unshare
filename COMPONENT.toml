@@ -1,0 +1,17 @@
+[component]
+name = "unshare"
+tier = 1
+stability = "beta"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "Run a program with unshared namespaces: user/mount/uts/ipc/net/pid/cgroup/time CLONE_NEW* flags, uid/gid maps (single ids, ranges, subuid/subgid, kernel map), newuidmap/newgidmap helpers, setgroups, propagation, timens offsets, fork/kill-child (util-linux unshare port)"
+upstream = ["util-linux"]
+
+[contract]
+provides = ["unshare", "sigmaos-unshare", "namespace-isolation"]
+depends_on = []
+
+[maturity]
+status = "Beta"
+test_evidence = "23 tests green; differential vs util-linux unshare byte-identical stdout/stderr/rc across 91 invocations"
+next_milestone = "none — flag-complete port"
