@@ -10,6 +10,13 @@ fn unshare(args: &[&str]) -> std::process::Output {
         .unwrap()
 }
 
+/// Probe once whether unprivileged user-namespace creation works; some
+/// CI kernels restrict it via AppArmor/sysext.
+fn userns_available() -> bool {
+    static OK: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *OK.get_or_init(|| unshare(&["-r", "true"]).status.success())
+}
+
 fn stderr(o: &std::process::Output) -> String {
     String::from_utf8_lossy(&o.stderr).into_owned()
 }
@@ -105,6 +112,9 @@ fn bad_kill_child_signal() {
 
 #[test]
 fn unshare_user_map_root_runs() {
+    if !userns_available() {
+        return; // userns restricted on this host
+    }
     // -r maps current user to root inside a new user namespace (unprivileged).
     let o = unshare(&["-r", "id", "-u"]);
     assert!(o.status.success());
@@ -113,6 +123,9 @@ fn unshare_user_map_root_runs() {
 
 #[test]
 fn unshare_user_map_current_runs() {
+    if !userns_available() {
+        return; // userns restricted on this host
+    }
     let o = unshare(&["-c", "id", "-u"]);
     assert!(o.status.success());
     let out = String::from_utf8_lossy(&o.stdout);
@@ -135,6 +148,9 @@ fn nonexistent_root() {
 
 #[test]
 fn exec_missing_program_rc127() {
+    if !userns_available() {
+        return; // userns restricted on this host
+    }
     let o = unshare(&["-r", "--", "no-such-program-xyz"]);
     assert_eq!(o.status.code(), Some(127));
 }
