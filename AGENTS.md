@@ -1,4 +1,4 @@
-# AGENTS.md — unshare
+# AGENTS.md — SigmaOS-unshare
 
 ## Build & Test
 
