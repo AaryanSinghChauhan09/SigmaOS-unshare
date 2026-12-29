@@ -1,4 +1,4 @@
-# STATUS — SigmaOS-SigmaOS-unshare
+# STATUS — SigmaOS-unshare
 
 ## Maturity
 

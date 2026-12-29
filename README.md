@@ -1,4 +1,4 @@
-# SigmaOS-SigmaOS-unshare
+# SigmaOS-unshare
 
 `unshare` runs a program with some namespaces unshared from the
 parent — a faithful port of util-linux `unshare(1)` (2.41.3-era
