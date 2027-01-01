@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: SigmaOS component: unshare — run program with unshared namespaces (util-linux port)
- SigmaOS component: unshare — run program with unshared namespaces (util-linux port)
+ SigmaOS component: SigmaOS component: unshare — run program with unshared namespaces (util-linux port)
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
