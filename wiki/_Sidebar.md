@@ -1,6 +1,7 @@
 ## SigmaOS-unshare
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-unshare — Development Plan
 - [unshare_Wiki](unshare_Wiki.md) — SigmaOS-unshare Component Wiki
 
 ## Fleet
