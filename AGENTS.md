@@ -21,3 +21,8 @@ cargo fmt --check
 ## Component notes
 
 - SigmaOS component: unshare — run program with unshared namespaces (util-linux port)
+
+## Repository Skill
+
+- Read `.agents/skills/sigmaos-unshare-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
+- Also load `.agents/skills/sigmaos-debian-mint-parity/SKILL.md`, `.agents/skills/sigmaos-testing-and-verification/SKILL.md`, and `.agents/skills/sigmaos-docs-wiki-and-security/SKILL.md`.
